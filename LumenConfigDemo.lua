@@ -298,6 +298,42 @@ Closed:Button({
 Closed:Dropdown({ Title = "Hidden dropdown", Values = { "One", "Two" }, Value = "One" })
 
 ---------------------------------------------------------------------
+-- Tab: Icons (full Lucide set, loaded on first use)
+---------------------------------------------------------------------
+local IconTab = Window:Tab({ Title = "Icons", Icon = "lucide:sparkles" })
+
+IconTab:Paragraph({
+	Title = "Lucide icons",
+	Desc = "Any Lucide name works as Icon = \"name\" (or \"lucide:name\"): tabs, buttons, toggles, notifications, dialogs, slider ends. "
+		.. "Other sets from the same loader work too, e.g. \"solar:wind-bold\" or \"sfsymbols:HouseFill\".",
+})
+
+for _, name in ipairs({ "house", "cpu", "shield-check", "gamepad-2", "eye", "crosshair", "map-pin", "database" }) do
+	IconTab:Button({
+		Title = name,
+		Icon = name,
+		Callback = function()
+			Window:Notify({ Title = name, Content = "Icon = \"" .. name .. "\"", Icon = name, Duration = 3 })
+		end,
+	})
+end
+
+IconTab:Input({
+	Title = "Try any icon name",
+	Desc = "Type a Lucide name and press Enter.",
+	Placeholder = "e.g. flame, rocket, ghost, volume-2",
+	Callback = function(name)
+		if name and name ~= "" then
+			Window:Notify({ Title = name, Content = "Rendered with Icon = \"" .. name .. "\"", Icon = name, Duration = 4 })
+		end
+	end,
+})
+
+-- your own images win over Lucide
+Lumen:AddIcons({ logo = "rbxassetid://7733954760" })
+IconTab:Button({ Title = "Custom icon via AddIcons", Icon = "logo" })
+
+---------------------------------------------------------------------
 -- Sidebar: Window
 ---------------------------------------------------------------------
 Window:Divider()
